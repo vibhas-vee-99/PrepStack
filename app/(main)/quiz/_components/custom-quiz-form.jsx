@@ -18,7 +18,7 @@ const QUESTION_COUNTS = [20, 30, 50, 75];
 
 export default function CustomQuizForm({ onStart, loading }) {
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
+    <div className="py-8">
       <div className="flex items-center mb-6">
         <a href="/interview" className="text-sm text-muted-foreground hover:text-white flex items-center gap-1">
           ← Back to Interview Preparation
@@ -51,7 +51,7 @@ export function QuizSettingsForm({ onStart, loading, profileMode = false, initia
   };
 
   return (
-    <div className="border border-border rounded-xl p-6 w-full space-y-6">
+    <div className="surface-elevated p-6 w-full space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           <div className="space-y-2">
@@ -120,7 +120,7 @@ export function QuizSettingsForm({ onStart, loading, profileMode = false, initia
         </p>
 
         <Button
-          className="w-full bg-white text-black hover:bg-gray-100 border border-gray-200"
+          className="w-full"
           onClick={handleSubmit}
           disabled={!canStart || loading}
         >

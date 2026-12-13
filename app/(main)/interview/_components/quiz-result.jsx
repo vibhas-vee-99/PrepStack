@@ -18,11 +18,11 @@ export default function QuizResult({
   if (retrying) return <MissedQuestionPractice questions={missed} onClose={() => setRetrying(false)} />;
 
   return (
-    <div className="mx-auto">
-      <h1 className="flex items-center gap-2 text-3xl gradient-title">
-        <Trophy className="h-6 w-6 text-yellow-500" />
+    <div className={hideStartNew ? "quiz-review" : "quiz-review surface-elevated py-6 mx-auto"}>
+      <h2 className="flex items-center gap-2 px-6 text-2xl font-semibold tracking-tight">
+        <Trophy className="h-6 w-6 text-primary" />
         Quiz Results
-      </h1>
+      </h2>
 
       <CardContent className="space-y-6">
         {/* Score Overview */}
@@ -37,7 +37,7 @@ export default function QuizResult({
 
         {/* Improvement Tip */}
         {result.improvementTip && (
-          <div className="bg-muted p-4 rounded-lg">
+          <div className="surface-inset p-4">
             <p className="font-medium">Improvement Tip:</p>
             <p className="text-muted-foreground">{result.improvementTip}</p>
           </div>
@@ -47,20 +47,20 @@ export default function QuizResult({
         <div className="space-y-4">
           <h3 className="font-medium">Question Review</h3>
           {result.questions.map((q, index) => (
-            <div key={index} className="border rounded-lg p-4 space-y-2">
+            <div key={index} className="surface-inset p-4 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <p className="font-medium">{q.question}</p>
                 {q.isCorrect ? (
-                  <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0" />
+                  <CheckCircle2 className="h-5 w-5 text-[var(--positive)] flex-shrink-0" />
                 ) : (
-                  <XCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
+                  <XCircle className="h-5 w-5 text-destructive flex-shrink-0" />
                 )}
               </div>
               <div className="text-sm text-muted-foreground">
                 <p>Your answer: {q.userAnswer}</p>
                 {!q.isCorrect && <p>Correct answer: {q.answer}</p>}
               </div>
-              <div className="text-sm bg-muted p-2 rounded">
+              <div className="text-sm border-t pt-3">
                 <p className="font-medium">Explanation:</p>
                 <p>{q.explanation}</p>
               </div>

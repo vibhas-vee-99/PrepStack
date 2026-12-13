@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import React, { useState } from "react";
 import MDEditor from "@uiw/react-md-editor";
 import { Copy, Check } from "lucide-react";
@@ -18,10 +19,7 @@ const CoverLetterPreview = ({ content }) => {
   return (
     <div className="py-4 space-y-2">
       <div className="flex justify-end">
-        <div
-          onClick={handleCopy}
-          className="flex items-center gap-2 px-4 py-2 rounded-md border border-gray-600 cursor-pointer hover:bg-gray-800 text-sm"
-        >
+        <Button variant="outline" onClick={handleCopy}>
           {copied ? (
             <>
               <Check className="h-4 w-4" />
@@ -33,9 +31,11 @@ const CoverLetterPreview = ({ content }) => {
               Copy
             </>
           )}
-        </div>
+        </Button>
       </div>
-      <MDEditor value={content} preview="preview" height={700} />
+      <div className="surface-elevated editor-frame">
+        <MDEditor value={content} preview="preview" height={700} />
+      </div>
     </div>
   );
 };

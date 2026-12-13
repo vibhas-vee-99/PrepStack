@@ -40,26 +40,26 @@ const DashboardView = ({ insights }) => {
   const getDemandLevelColor = (level) => {
     switch (level.toLowerCase()) {
       case "high":
-        return "bg-green-500";
+        return "bg-[var(--positive)]";
       case "medium":
-        return "bg-yellow-500";
+        return "bg-[var(--route-accent)]";
       case "low":
-        return "bg-red-500";
+        return "bg-destructive";
       default:
-        return "bg-gray-500";
+        return "bg-muted-foreground";
     }
   };
 
   const getMarketOutlookInfo = (outlook) => {
     switch (outlook.toLowerCase()) {
       case "positive":
-        return { icon: TrendingUp, color: "text-green-500" };
+        return { icon: TrendingUp, color: "text-[var(--positive)]" };
       case "neutral":
-        return { icon: LineChart, color: "text-yellow-500" };
+        return { icon: LineChart, color: "text-[var(--route-accent)]" };
       case "negative":
-        return { icon: TrendingDown, color: "text-red-500" };
+        return { icon: TrendingDown, color: "text-destructive" };
       default:
-        return { icon: LineChart, color: "text-gray-500" };
+        return { icon: LineChart, color: "text-muted-foreground" };
     }
   };
 
@@ -80,7 +80,7 @@ const DashboardView = ({ insights }) => {
       </div>
 
       {/* Market Overview Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="market-metrics grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -148,21 +148,22 @@ const DashboardView = ({ insights }) => {
         <CardHeader>
           <CardTitle>Salary Ranges by Role</CardTitle>
           <CardDescription>
-            Displaying minimum, median, and maximum salaries (in thousands)
+            Salary in thousands
           </CardDescription>
+          <div className="chart-key"><span>Minimum</span><span>Median</span><span>Maximum</span></div>
         </CardHeader>
         <CardContent>
-          <div className="h-[400px]">
+          <div className="chart-well surface-inset h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={salaryData}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" />
                 <YAxis />
-                <Tooltip
+                <Tooltip cursor={{ fill: "#ffffff07" }}
                   content={({ active, payload, label }) => {
                     if (active && payload && payload.length) {
                       return (
-                        <div className="bg-background border rounded-lg p-2 shadow-md">
+                        <div className="surface-elevated p-3">
                           <p className="font-medium">{label}</p>
                           {payload.map((item) => (
                             <p key={item.name} className="text-sm">
@@ -175,9 +176,9 @@ const DashboardView = ({ insights }) => {
                     return null;
                   }}
                 />
-                <Bar dataKey="min" fill="#94a3b8" name="Min Salary (K)" />
-                <Bar dataKey="median" fill="#64748b" name="Median Salary (K)" />
-                <Bar dataKey="max" fill="#475569" name="Max Salary (K)" />
+                <Bar radius={[4,4,0,0]} dataKey="min" fill="var(--chart-1)" name="Min Salary (K)" />
+                <Bar radius={[4,4,0,0]} dataKey="median" fill="var(--route-accent)" name="Median Salary (K)" />
+                <Bar radius={[4,4,0,0]} dataKey="max" fill="var(--chart-3)" name="Max Salary (K)" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -197,7 +198,7 @@ const DashboardView = ({ insights }) => {
             <ul className="space-y-4">
               {insights.keyTrends.map((trend, index) => (
                 <li key={index} className="flex items-start space-x-2">
-                  <div className="h-2 w-2 mt-2 rounded-full bg-primary" />
+                  <div className="size-1.5 shrink-0 mt-2 rounded-full bg-primary" />
                   <span>{trend}</span>
                 </li>
               ))}

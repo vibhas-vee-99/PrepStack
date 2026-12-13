@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Edit2, Eye, Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   Card,
@@ -54,7 +54,7 @@ export default function CoverLetterList({ coverLetters }) {
   return (
     <div className="space-y-4">
       {coverLetters.map((letter) => (
-        <Card key={letter.id} className="group relative ">
+        <Card key={letter.id} className="interactive-card">
           <CardHeader>
             <div className="flex items-start justify-between">
               <div>
@@ -69,13 +69,14 @@ export default function CoverLetterList({ coverLetters }) {
                 <AlertDialog>
                   <Button
                     variant="outline"
+                    aria-label="View cover letter"
                     size="icon"
                     onClick={() => router.push(`/ai-cover-letter/${letter.id}`)}
                   >
                     <Eye className="h-4 w-4" />
                   </Button>
                   <AlertDialogTrigger asChild>
-                    <Button variant="outline" size="icon">
+                    <Button variant="outline" aria-label="Delete cover letter" size="icon">
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </AlertDialogTrigger>

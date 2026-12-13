@@ -1,3 +1,4 @@
+import { GraduationCap as ToolIcon } from "lucide-react";
 import Link from "next/link";
 import { Briefcase, Play, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,8 +19,7 @@ export default async function InterviewPrepPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-5">
-        <h1 className="text-4xl md:text-6xl font-bold gradient-title">
-          Interview Practice
+        <h1 className="tool-title text-4xl md:text-6xl font-bold gradient-title"><ToolIcon aria-hidden="true" />Interview Practice
         </h1>
       </div>
       <div className="space-y-6">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Clock3 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -90,14 +91,14 @@ export default function CustomQuiz({ quizData, meta, onReset }) {
   const isLowTime = timeLeft <= 60;
 
   return (
-    <Card className="max-w-2xl mx-auto">
+    <Card className="active-quiz">
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle>
             Question {currentQuestion + 1} of {quizData.length}
           </CardTitle>
-          <span className={`text-lg font-mono font-bold ${isLowTime ? "text-red-500" : "text-muted-foreground"}`}>
-            ⏱ {formatTime(timeLeft)}
+          <span className={`surface-inset inline-flex items-center gap-2 p-2 font-mono ${isLowTime ? "text-destructive" : "text-muted-foreground"}`}>
+            <Clock3 size={16} aria-hidden="true" /> {formatTime(timeLeft)}
           </span>
         </div>
       </CardHeader>
@@ -109,7 +110,7 @@ export default function CustomQuiz({ quizData, meta, onReset }) {
           className="space-y-2"
         >
           {question.options.map((option, index) => (
-            <div key={index} className="flex items-center space-x-2">
+            <div key={index} className="surface-inset answer-option flex items-center gap-3">
               <RadioGroupItem value={option} id={`option-${index}`} />
               <Label htmlFor={`option-${index}`}>{option}</Label>
             </div>

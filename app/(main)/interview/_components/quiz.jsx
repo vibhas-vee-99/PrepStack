@@ -1,5 +1,6 @@
 "use client";
 
+import { Clock3 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -109,11 +110,7 @@ export default function Quiz({ initialTopic }) {
   };
 
   if (resultData) {
-    return (
-      <div className="mx-2">
-        <QuizResult result={resultData} onStartNew={startNewQuiz} />
-      </div>
-    );
+    return <QuizResult result={resultData} onStartNew={startNewQuiz} />;
   }
 
   if (!quizData) {
@@ -130,14 +127,14 @@ export default function Quiz({ initialTopic }) {
   const question = quizData[currentQuestion];
 
   return (
-    <Card className="mx-2">
+    <Card className="active-quiz">
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle>
             Question {currentQuestion + 1} of {quizData.length}
           </CardTitle>
-          <span className={`text-lg font-mono font-bold ${timeLeft <= 60 ? "text-red-500" : "text-muted-foreground"}`}>
-            ⏱ {formatTime(timeLeft)}
+          <span className={`surface-inset inline-flex items-center gap-2 p-2 font-mono ${timeLeft <= 60 ? "text-destructive" : "text-muted-foreground"}`}>
+            <Clock3 size={16} aria-hidden="true" /> {formatTime(timeLeft)}
           </span>
         </div>
       </CardHeader>
@@ -149,7 +146,7 @@ export default function Quiz({ initialTopic }) {
           className="space-y-2"
         >
           {question.options.map((option, index) => (
-            <div key={index} className="flex items-center space-x-2">
+            <div key={index} className="surface-inset answer-option flex items-center gap-3">
               <RadioGroupItem value={option} id={`option-${index}`} />
               <Label htmlFor={`option-${index}`}>{option}</Label>
             </div>
@@ -157,7 +154,7 @@ export default function Quiz({ initialTopic }) {
         </RadioGroup>
 
         {showExplanation && (
-          <div className="mt-4 p-4 bg-muted rounded-lg">
+          <div className="mt-4 p-4 surface-inset">
             <p className="font-medium">Explanation:</p>
             <p className="text-muted-foreground">{question.explanation}</p>
           </div>

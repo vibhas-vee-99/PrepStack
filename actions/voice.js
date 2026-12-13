@@ -14,7 +14,7 @@ const session = z.object({
   focus: z.enum(["Résumé screening", "Technical", "Behavioral", "Project deep dive", "Mixed"]),
   level: z.enum(["Entry", "Intermediate", "Senior"]),
   difficulty: z.enum(["Easy", "Medium", "Hard"]),
-  turns: z.array(turn).max(40),
+  turns: z.array(turn),
   finish: z.boolean(),
 });
 const question = z.object({ question: z.string().trim().min(8).max(500) });
@@ -34,7 +34,7 @@ export async function interviewTurn(input) {
 
   const task = finish
     ? 'Give concise, constructive feedback on the actual answers. Cite a specific example, identify a gap and suggest a better answer structure without inventing facts. Return JSON {"strength":"...","improvement":"...","practice":"..."}.'
-    : 'Ask one short spoken interview question. Start with a specific project, skill or claim in the résumé. On later turns, probe a concrete detail of the last answer, asking about personal contribution, tradeoffs or evidence. After two probes move to a different topic. Never repeat a previous question. Adapt to the role, focus, level and difficulty. Return JSON {"question":"...?"}.';
+    : 'Ask one short spoken interview question. Start with a specific project, skill or claim in the résumé. On later turns, use the last question and answer to decide what to ask next. Probe a specific missing detail, tradeoff or piece of evidence when useful. Move to another relevant topic when the answer is thorough or the candidate cannot elaborate. Never repeat a previous question. Adapt to the role, focus, level and difficulty. Return JSON {"question":"...?"}.';
   const history = turns.map(({ question, answer }, index) => ({
     question: question.slice(0, 240),
     answer: index === turns.length - 1 ? answer.slice(0, 2000) : answer.slice(0, 400),

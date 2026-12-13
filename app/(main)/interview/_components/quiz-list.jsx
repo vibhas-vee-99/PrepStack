@@ -39,14 +39,22 @@ export default function QuizList({ assessments }) {
             {assessments?.map((assessment, i) => (
               <Card
                 key={assessment.id}
-                className="cursor-pointer hover:bg-muted/50 transition-colors"
+                className="interactive-card cursor-pointer"
+                role="button"
+                tabIndex={0}
+                onKeyDown={event => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelectedQuiz(assessment);
+                  }
+                }}
                 onClick={() => setSelectedQuiz(assessment)}
               >
                 <CardHeader>
                   <CardTitle className="gradient-title text-2xl">
                     Quiz {i + 1}
                   </CardTitle>
-                  <CardDescription className="flex justify-between w-full">
+                  <CardDescription className="flex flex-wrap gap-2 justify-between w-full">
                     <div>Score: {assessment.quizScore.toFixed(1)}%</div>
                     <div>
                       {format(
@@ -74,7 +82,7 @@ export default function QuizList({ assessments }) {
       <Dialog open={!!selectedQuiz} onOpenChange={() => setSelectedQuiz(null)}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle></DialogTitle>
+            <DialogTitle className="sr-only">Quiz review</DialogTitle>
           </DialogHeader>
           <QuizResult
             result={selectedQuiz}

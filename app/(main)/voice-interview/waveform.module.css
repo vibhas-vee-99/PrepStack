@@ -5,15 +5,28 @@
   gap: 0.65%;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 9px #8784ff66);
 }
 
 .wave span {
+  background: var(--route-accent);
   flex: 1;
+  height: var(--bar);
   border-radius: 100px;
 }
 
+.wave[data-meter="true"] {
+  background: linear-gradient(var(--route-accent), var(--route-accent)) center / 100% 2px no-repeat;
+}
+
+.wave[data-meter="true"] span {
+  height: calc(2px + var(--bar) * var(--level));
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .wave[data-meter="true"] span {
+    transition: height 90ms ease-out;
+  }
+
   .wave[data-active="true"] span {
     animation: speaking 0.7s ease-in-out infinite alternate;
   }

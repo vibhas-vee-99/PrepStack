@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { Button } from "./ui/button";
-import { ChevronDown, FileText, GraduationCap, LayoutDashboard, Mic, PenBox, StarsIcon } from "lucide-react";
+import { ChevronDown, FileText, GraduationCap, LayoutDashboard, Mic, PenBox, LayoutGrid } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { checkUser } from "@/lib/checkUser";
 
@@ -12,32 +12,31 @@ const Header = async () => {
 
 
   return (
-    <header className="fixed top-0  w-full bg-background/80 border-b backdrop-blur-md z-50
-    supports-[backdrop-filter]:bg-background/60">
-      <nav className="container mx-auto flex items-center justify-between px-4 h-16">
+    <header className="site-header fixed top-0 w-full z-50">
+      <nav className="flex items-center justify-between h-16">
         <Link href='/'>
           <Image src="/logo.png" alt="Sensai Logo" width={200} height={60}
 
-            className="h-12 py-1 w-auto object-contain" />
+            className="h-10 py-1 w-auto object-contain" />
 
         </Link>
 
         <div className="flex items-center space-x-2 md:space-x-4">
           <SignedIn>
-            <Link href="/dashboard">
-              <Button variant="outline">
+            <Button variant="outline" asChild>
+              <Link href="/dashboard" aria-label="Industry Insights">
                 <LayoutDashboard className="h-4 w-4" />
                 <span className="hidden md:block">
                   Industry Insights
                 </span>
-              </Button>
-            </Link>
+              </Link>
+            </Button>
 
 
             <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Button>
-                  <StarsIcon className="h-4 w-4" />
+              <DropdownMenuTrigger asChild>
+                <Button aria-label="Growth Tools">
+                  <LayoutGrid className="h-4 w-4" />
                   <span className="hidden md:block">
                     Growth Tools
                   </span>
@@ -45,9 +44,9 @@ const Header = async () => {
                 </Button>
               </DropdownMenuTrigger>
 
-              <DropdownMenuContent>
-                <DropdownMenuItem>
-                  <Link href={"/resume"} className="flex items-center gap-2" >
+              <DropdownMenuContent align="end" className="growth-menu surface-elevated">
+                <DropdownMenuItem asChild>
+                  <Link href="/resume" className="flex items-center gap-2" >
                     <FileText className="h-4 w-4" />
                     <span>
                       Build Resume
@@ -55,7 +54,7 @@ const Header = async () => {
                   </Link>
                 </DropdownMenuItem>
 
-                <DropdownMenuItem><Link href={"/ai-cover-letter"} className="flex items-center gap-2" >
+                <DropdownMenuItem asChild><Link href="/ai-cover-letter" className="flex items-center gap-2" >
                   <PenBox className="h-4 w-4" />
                   <span>
                     Cover Letter

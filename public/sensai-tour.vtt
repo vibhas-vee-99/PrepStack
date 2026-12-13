@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+[Instrumental music] SENS-AI, your AI career coach.
+
+2
+00:00:05.000 --> 00:00:08.500
+Compare salaries by role in Industry Insights.
+
+3
+00:00:08.500 --> 00:00:12.500
+Check which skills employers look for.
+
+4
+00:00:12.500 --> 00:00:16.000
+Save a separate resume for a backend engineering role.
+
+5
+00:00:16.000 --> 00:00:20.000
+Highlight the result. Duplicate orders dropped by 38%.
+
+6
+00:00:20.000 --> 00:00:23.200
+Add the job description to create a cover letter.
+
+7
+00:00:23.200 --> 00:00:27.500
+Show how your checkout project fits the role.
+
+8
+00:00:27.500 --> 00:00:31.700
+How can you prevent duplicate orders after a retry?
+
+9
+00:00:31.700 --> 00:00:35.000
+Reuse the same idempotency key and review why it works.
+
+10
+00:00:35.000 --> 00:00:40.000
+Choose a resume, a role and a ten-minute voice interview.
+
+11
+00:00:40.000 --> 00:00:43.050
+Interviewer: How did you keep retries from creating duplicate orders?
+
+12
+00:00:43.050 --> 00:00:46.570
+Candidate: I stored the key and the order ID in one database transaction.
+
+13
+00:00:46.570 --> 00:00:50.000
+Interviewer: What if two requests arrive at exactly the same time?
+
+14
+00:00:50.000 --> 00:00:55.000
+Review your feedback and practice explaining unique constraints.
+
+15
+00:00:55.000 --> 00:01:00.000
+Practice your next interview with SENS-AI. [Music ends]

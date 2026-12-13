@@ -27,7 +27,7 @@ export default function JobPractice({ versions }) {
 
   return (
     <div className="space-y-5">
-      <form onSubmit={compare} className="space-y-4 rounded-xl border p-5">
+      <form onSubmit={compare} className="space-y-4 surface-elevated p-5">
         <label className="block space-y-1">Saved résumé
           <select className="block w-full rounded-md border bg-background p-2" disabled={loading}
             value={version} onChange={e => { setVersion(e.target.value); setResult(null); }}>
@@ -46,7 +46,7 @@ export default function JobPractice({ versions }) {
         <section className="space-y-3" aria-label="Job requirements">
           <h2 className="text-xl font-semibold">Skills in this posting</h2>
           {result.skills.map(({ skill, requirement, evidence }) => (
-            <article key={skill} className="space-y-2 rounded-xl border p-4">
+            <article key={skill} className="space-y-2 surface-elevated p-4">
               <h3 className="font-semibold">{skill}</h3>
               <p className="text-sm">{requirement}</p>
               <p className="text-sm text-muted-foreground">{evidence ? "Résumé mention: " + evidence : "No matching wording found in this résumé."}</p>

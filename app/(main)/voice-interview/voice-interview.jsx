@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getResume } from "@/actions/resume";
 import Room from "./room";
+import { pauseSeconds } from "./audio";
 
 const selectStyle = "h-11 w-full min-w-0 rounded-lg border bg-background px-3 text-sm";
 const fields = [
@@ -31,7 +32,7 @@ async function parsePDF(file) {
 
 function Report({ report }) {
   return (
-    <div className="grid gap-2 py-4 [&>h3]:mt-3 [&>h3]:text-indigo-500 dark:[&>h3]:text-indigo-300 [&>p]:leading-7">
+    <div className="grid gap-2 py-4 [&>h3]:mt-3 [&>h3]:text-primary [&>p]:leading-7">
       <h3 className="font-semibold">What worked</h3><p>{report.strength}</p>
       <h3 className="font-semibold">What to improve</h3><p>{report.improvement}</p>
       <h3 className="font-semibold">Practice next</h3><p>{report.practice}</p>
@@ -41,6 +42,7 @@ function Report({ report }) {
 
 export default function VoiceInterview({ userId, versions }) {
   const [session, setSession] = useState(null);
+  const [preferences, setPreferences] = useState({});
   const [sourceName, setSourceName] = useState("");
   const [resume, setResume] = useState("");
   const [error, setError] = useState("");
@@ -95,7 +97,7 @@ export default function VoiceInterview({ userId, versions }) {
 
   if (session) return <Room settings={session} onComplete={complete} />;
   if (report) return (
-    <section className="rounded-xl border p-6">
+    <section className="surface-elevated p-6">
       <h2 className="text-2xl font-semibold">{report.role} · Interview feedback</h2>
       <Report report={report} />
       {error && <p role="alert">{error}</p>}
@@ -109,10 +111,11 @@ export default function VoiceInterview({ userId, versions }) {
         event.preventDefault();
         const values = Object.fromEntries(new FormData(event.currentTarget));
         setError("");
+        setPreferences(values);
         setSession({ ...values, resume: resume.trim(), role: values.role.trim() });
       }}>
-        <section className="flex min-w-0 flex-col gap-5 rounded-2xl border bg-card p-5 md:p-7">
-          <h2 className="flex items-center gap-3 text-xl font-semibold"><FileText className="text-cyan-600 dark:text-cyan-300" /> Your résumé</h2>
+        <section className="flex min-w-0 flex-col gap-5 surface-elevated p-5 md:p-7">
+          <h2 className="flex items-center gap-3 text-xl font-semibold"><FileText className="text-primary" /> Your résumé</h2>
           <div className="grid items-end gap-3 sm:grid-cols-2">
           <label className="grid min-w-0 gap-2 text-sm font-medium">Saved résumé
             <select className={selectStyle} disabled={busy} value="" onChange={e => load(e.target.value)}>
@@ -121,13 +124,13 @@ export default function VoiceInterview({ userId, versions }) {
               {versions.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}
             </select>
           </label>
-          <label className="relative flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-cyan-500/50 bg-cyan-500/5 text-sm font-medium hover:bg-cyan-500/15 focus-within:ring-2">
+          <label className="relative flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed upload-control text-sm font-medium hover:bg-muted">
             <FileUp size={17} /> Upload PDF
             <input className="sr-only" type="file" accept=".pdf,application/pdf" disabled={busy}
               onChange={e => { load(e.target.files[0]); e.target.value = ""; }} />
           </label>
         </div>
-        {sourceName && <p className="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-300">
+        {sourceName && <p className="flex items-center gap-2 text-sm text-primary">
           <CheckCircle2 size={16} /><span className="truncate">{sourceName}</span>
         </p>}
         <label className="flex flex-1 flex-col gap-2 text-sm font-medium">Review résumé text
@@ -137,15 +140,15 @@ export default function VoiceInterview({ userId, versions }) {
         </label>
         {error && <p role="alert">{error}</p>}
         </section>
-        <section className="min-w-0 space-y-5 rounded-2xl border bg-card p-5 md:p-7">
-          <h2 className="flex items-center gap-3 text-xl font-semibold"><SlidersHorizontal className="text-indigo-500 dark:text-indigo-300" /> Interview settings</h2>
+        <section className="min-w-0 space-y-5 surface-elevated p-5 md:p-7">
+          <h2 className="flex items-center gap-3 text-xl font-semibold"><SlidersHorizontal className="text-primary" /> Interview settings</h2>
         <label className="grid gap-2 text-sm font-medium">Target role
-          <Input name="role" required pattern=".*\S.*\S.*" maxLength={100} className="h-11" placeholder="Backend engineer" />
+          <Input name="role" defaultValue={preferences.role} required pattern=".*\S.*\S.*" maxLength={100} className="h-11" placeholder="Backend engineer" />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           {fields.map(([name, title, options]) => (
             <label key={name} className={name === "focus" ? "grid gap-2 text-sm font-medium sm:col-span-2" : "grid min-w-0 gap-2 text-sm font-medium"}>{title}
-              <select name={name} className={selectStyle}>
+              <select name={name} defaultValue={preferences[name]} className={selectStyle}>
                 {options.map(value => <option key={value} value={value}>{value}</option>)}
               </select>
             </label>
@@ -153,24 +156,24 @@ export default function VoiceInterview({ userId, versions }) {
         </div>
         <fieldset>
           <legend className="mb-2 flex items-center gap-2 text-sm font-medium"><Clock3 size={15} /> Duration</legend>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 surface-inset segment-tray">
             {[5, 10, 15, 30].map(minutes => (
               <label key={minutes} className="cursor-pointer">
-                <input type="radio" className="peer sr-only" name="minutes" value={minutes} defaultChecked={minutes === 5} />
-                <span className="flex h-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors hover:bg-muted peer-checked:border-indigo-400 peer-checked:bg-indigo-500/15 peer-checked:text-indigo-700 peer-focus-visible:ring-2 dark:peer-checked:text-indigo-200">{minutes} min</span>
+                <input type="radio" className="peer sr-only" name="minutes" value={minutes} defaultChecked={minutes === Number(preferences.minutes ?? 5)} />
+                <span className="flex h-11 items-center justify-center rounded-lg text-sm font-medium peer-checked:text-foreground peer-focus-visible:outline">{minutes} min</span>
               </label>
             ))}
           </div>
         </fieldset>
         </section>
-        <div className="flex flex-col items-center gap-5 rounded-2xl border bg-muted/30 p-5 lg:col-span-2 lg:flex-row lg:justify-between">
-        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Your mic opens after each question. Two seconds of silence sends your answer. Groq processes your résumé text and voice responses.</p>
-        <Button className="h-12 w-full rounded-xl bg-indigo-600 px-7 text-white hover:bg-indigo-500 disabled:opacity-65 lg:w-auto" disabled={busy || resume.trim().length < 40 || resume.trim().length > 12000}>
+        <div className="flex flex-col items-center gap-5 surface-elevated p-5 lg:col-span-2 lg:flex-row lg:justify-between">
+        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Your mic opens after each question. After {pauseSeconds} seconds of silence, review your transcript before sending. Already finished? Use Send answer. Groq processes your résumé text and voice responses.</p>
+        <Button className="h-12 w-full rounded-xl px-7 disabled:opacity-65 lg:w-auto" disabled={busy || resume.trim().length < 40 || resume.trim().length > 12000}>
           <Mic /> Start voice interview <ArrowRight />
         </Button>
         </div>
       </form>
-      <details className="rounded-xl border p-5" onToggle={e => { if (e.currentTarget.open) setHistory(loadHistory()); }}>
+      <details className="interactive-card surface-elevated p-5" onToggle={e => { if (e.currentTarget.open) setHistory(loadHistory()); }}>
         <summary className="cursor-pointer font-semibold">Last 10 interviews on this device</summary>
         {!history.length && <p className="pt-3 text-sm">Complete an interview to see feedback here.</p>}
         {history.map(entry => <details key={entry.date} className="mt-3 border-t pt-3">

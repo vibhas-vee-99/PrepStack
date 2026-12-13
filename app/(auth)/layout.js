@@ -1,8 +1,5 @@
-import React from "react";
+import WorkspaceShell from "@/components/workspace-shell";
 
-const AuthLayout = ({children}) => {
-  return  <div className="flex justify-center pt-40">{children}</div>;
-};
-
-export default AuthLayout;
-
+export default function Layout({ children }) {
+  return <WorkspaceShell className="auth-panel flex justify-center">{children}</WorkspaceShell>;
+}

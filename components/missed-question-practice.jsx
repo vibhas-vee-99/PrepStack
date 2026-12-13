@@ -19,7 +19,7 @@ export default function MissedQuestionPractice({ questions, onClose }) {
   }
 
   return (
-    <section className="space-y-4 p-4">
+    <section className="active-quiz surface-inset space-y-4 p-4">
       <h2 className="text-2xl font-semibold">Retry missed questions</h2>
       {item ? (
         <>

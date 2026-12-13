@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  LineChart,
-  Line,
+  AreaChart,
+  Area,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -16,21 +16,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useEffect, useState } from "react";
 import { format } from "date-fns";
 
 export default function PerformanceChart({ assessments }) {
-  const [chartData, setChartData] = useState([]);
-
-  useEffect(() => {
-    if (assessments) {
-      const formattedData = assessments.map((assessment) => ({
-        date: format(new Date(assessment.createdAt), "MMM dd HH:mm"),
-        score: assessment.quizScore,
-      }));
-      setChartData(formattedData);
-    }
-  }, [assessments]);
+  const chartData = (assessments ?? []).map((assessment) => ({
+    date: format(new Date(assessment.createdAt), "MMM dd HH:mm"),
+    score: assessment.quizScore,
+  }));
 
   return (
     <Card>
@@ -41,17 +33,23 @@ export default function PerformanceChart({ assessments }) {
         <CardDescription>Your quiz scores over time</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="h-[300px]">
+        <div className="chart-well surface-inset h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="date" />
-              <YAxis domain={[0, 100]} />
-           <Tooltip cursor={{ strokeDasharray: "3 3" }}
+            <AreaChart data={chartData} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
+              <defs>
+                <linearGradient id="score-shade" x1="0" y1="0" x2="0" y2="1">
+                  <stop stopColor="var(--route-accent)" stopOpacity=".38" />
+                  <stop offset="1" stopColor="var(--route-accent)" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <CartesianGrid vertical={false} strokeDasharray="4 6" />
+              <XAxis tickLine={false} axisLine={false} dy={8} dataKey="date" />
+              <YAxis width={46} tickLine={false} axisLine={false} unit="%" domain={[0, 100]} />
+              <Tooltip cursor={{ strokeDasharray: "3 3" }}
                 content={({ active, payload }) => {
                   if (active && payload?.length) {
                     return (
-                      <div className="bg-background border rounded-lg p-2 shadow-md">
+                      <div className="surface-elevated p-3">
                         <p className="text-sm font-medium">
                           Score: {payload[0].value}%
                         </p>
@@ -64,15 +62,16 @@ export default function PerformanceChart({ assessments }) {
                   return null;
                 }}
               />
-              <Line
+              <Area
+                fill="url(#score-shade)"
                 type="monotone"
                 dataKey="score"
-                stroke="#6366f1"
+                stroke="var(--route-accent)"
                 strokeWidth={2}
-                dot={{ r: 4 }}
+                dot={{ r: 5, fill: "var(--route-accent)", stroke: "var(--background)" }}
                 activeDot={{ r: 6 }}
               />
-            </LineChart>
+            </AreaChart>
           </ResponsiveContainer>
         </div>
       </CardContent>

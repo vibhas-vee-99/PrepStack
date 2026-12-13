@@ -1,5 +1,6 @@
 "use client";
 
+import { FileText as ToolIcon } from "lucide-react";
 import { useState, useRef } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { useForm, Controller } from "react-hook-form";
@@ -161,12 +162,11 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
   return (
     <div data-color-mode="dark" className="space-y-4">
       <div className="flex flex-col md:flex-row justify-between items-center gap-2">
-        <h1 className="font-bold gradient-title text-5xl md:text-6xl">
-          Resume Builder
+        <h1 className="tool-title font-bold gradient-title text-5xl md:text-6xl"><ToolIcon aria-hidden="true" />Resume Builder
         </h1>
         <div className="grid w-full grid-cols-2 gap-2 md:w-auto">
           <Button
-            variant="destructive"
+            variant="default"
             onClick={activeTab === "edit" ? saveForm : () => persistContent(previewContent)}
             disabled={isSaving}
           >
@@ -182,14 +182,14 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
               </>
             )}
           </Button>
-          <Button onClick={generatePDF}>
+          <Button variant="outline" onClick={generatePDF}>
             <Download className="h-4 w-4" />
             Download PDF
           </Button>
         </div>
       </div>
 
-      <div className="grid items-end gap-4 rounded-xl border p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="grid items-end gap-4 surface-elevated p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <label className="grid gap-1 text-sm font-medium">Editing version
           <select value={versionId || ""} disabled={isSaving} className="h-9 w-full min-w-0 rounded-md border bg-background px-2"
             onChange={event => router.push(event.target.value ? "/resume?version=" + encodeURIComponent(event.target.value) : "/resume")}>
@@ -207,7 +207,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
       </div>
 
       <Tabs value={activeTab} onValueChange={changeTab}>
-        <TabsList>
+        <TabsList className="surface-inset segment-tray">
           <TabsTrigger value="edit">Form</TabsTrigger>
           <TabsTrigger value="preview">Markdown</TabsTrigger>
         </TabsList>
@@ -217,7 +217,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
             {/* Contact Information */}
             <div className="space-y-4">
               <h3 className="text-lg font-medium">Contact Information</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 border rounded-lg bg-muted/50">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 surface-elevated">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Email</label>
                   <Input
@@ -227,7 +227,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                     error={errors.contactInfo?.email}
                   />
                   {errors.contactInfo?.email && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.email.message}
                     </p>
                   )}
@@ -240,7 +240,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                     placeholder="+1 234 567 8900"
                   />
                   {errors.contactInfo?.mobile && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.mobile.message}
                     </p>
                   )}
@@ -253,7 +253,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                     placeholder="https://linkedin.com/in/your-profile"
                   />
                   {errors.contactInfo?.linkedin && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.linkedin.message}
                     </p>
                   )}
@@ -268,7 +268,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                     placeholder="https://twitter.com/your-handle"
                   />
                   {errors.contactInfo?.twitter && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.twitter.message}
                     </p>
                   )}
@@ -292,7 +292,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                 )}
               />
               {errors.summary && (
-                <p className="text-sm text-red-500">{errors.summary.message}</p>
+                <p className="text-sm text-destructive">{errors.summary.message}</p>
               )}
             </div>
 
@@ -312,7 +312,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                 )}
               />
               {errors.skills && (
-                <p className="text-sm text-red-500">{errors.skills.message}</p>
+                <p className="text-sm text-destructive">{errors.skills.message}</p>
               )}
             </div>
 
@@ -331,7 +331,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                 )}
               />
               {errors.experience && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.experience.message}
                 </p>
               )}
@@ -352,7 +352,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                 )}
               />
               {errors.education && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.education.message}
                 </p>
               )}
@@ -373,7 +373,7 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
                 )}
               />
               {errors.projects && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.projects.message}
                 </p>
               )}
@@ -406,14 +406,14 @@ export default function ResumeBuilder({ initialContent, versionId, versions }) {
           )}
 
           {activeTab === "preview" && resumeMode !== "preview" && (
-            <div className="flex p-3 gap-2 items-center border-2 border-yellow-600 text-yellow-600 rounded mb-2">
+            <div className="flex p-3 gap-2 items-center surface-inset text-foreground mb-2">
               <AlertTriangle className="h-5 w-5" />
               <span className="text-sm">
-                You will lose editied markdown if you update the form data.
+                You will lose edited markdown if you update the form data.
               </span>
             </div>
           )}
-          <div className="border rounded-lg">
+          <div className="surface-elevated editor-frame">
             <MDEditor
               value={previewContent}
               onChange={setPreviewContent}

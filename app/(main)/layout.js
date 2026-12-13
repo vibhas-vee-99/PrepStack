@@ -1,7 +1,5 @@
-import React from "react";
+import WorkspaceShell from "@/components/workspace-shell";
 
-const MainLayout = async ({ children }) => {
-  return <div className="container mx-auto mt-24 mb-20">{children}</div>;
-};
-
-export default MainLayout;
+export default function Layout({ children }) {
+  return <WorkspaceShell>{children}</WorkspaceShell>;
+}
