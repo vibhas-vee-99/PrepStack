@@ -8,9 +8,15 @@ import { dark } from "@clerk/themes";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+
 export const metadata = {
-  title: "AI Career Coach",
-  description: "",
+  metadataBase: new URL(deploymentHost ? `https://${deploymentHost}` : `http://localhost:${process.env.PORT || 3100}`),
+  title: "NextRole | AI Career Coach",
+  description: "Build your resume, tailor a cover letter and practice interviews with NextRole, your AI career coach.",
+  applicationName: "NextRole",
+  openGraph: { siteName: "NextRole", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
@@ -21,9 +27,6 @@ export default function RootLayout({ children }) {
       }}
     >
       <html lang="en" suppressHydrationWarning>
-        <head>
-          <link rel="icon" href="/logo.png" sizes="any" />
-        </head>
         <body className={`${inter.className}`}>
           <ThemeProvider
             attribute="class"
@@ -37,8 +40,7 @@ export default function RootLayout({ children }) {
 
             <footer className="bg-muted/50 py-12">
               <div className="container mx-auto px-4 text-center text-gray-200">
-                <p>Made by Vibhas (2203139)</p>
-                <p>© 2026 VK. All rights reserved.  </p>
+                <p>© 2026 NextRole by VK. All rights reserved.</p>
               </div>
             </footer>
           </ThemeProvider>

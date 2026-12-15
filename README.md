@@ -1,6 +1,6 @@
-# SENS-AI
+# NextRole
 
-SENS-AI is a career prep app for building résumés, practicing interviews, and preparing for specific job postings. Sign in and complete onboarding to set your industry and skills.
+NextRole is a career prep app for building résumés, practicing interviews, and preparing for specific job postings. Sign in and complete onboarding to set your industry and skills.
 
 ## What you can do
 
@@ -18,8 +18,8 @@ SENS-AI is a career prep app for building résumés, practicing interviews, and 
 You'll need Node.js 20.9 or later, npm, a PostgreSQL database, and Clerk and Groq accounts.
 
 ```bash
-git clone https://github.com/vibhas-vee-99/Sens-AI.git
-cd Sens-AI
+git clone https://github.com/vibhas-vee-99/Sens-AI.git nextrole
+cd nextrole
 ```
 
 Create a `.env` file in the project root with your own values:

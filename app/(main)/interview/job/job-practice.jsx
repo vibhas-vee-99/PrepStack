@@ -39,7 +39,7 @@ export default function JobPractice({ versions }) {
         <label htmlFor="job-description">Job description</label>
         <Textarea id="job-description" rows={8} required minLength={30} maxLength={15000}
           value={posting} disabled={loading} onChange={e => { setPosting(e.target.value); setResult(null); }} />
-        <p className="text-sm text-muted-foreground">Groq extracts skills from the posting. SensAI checks your saved résumé for mentions of each skill.</p>
+        <p className="text-sm text-muted-foreground">Groq extracts skills from the posting. NextRole checks your saved résumé for mentions of each skill.</p>
         <Button disabled={loading || posting.trim().length < 30}>{loading ? "Comparing…" : "Compare with résumé"}</Button>
       </form>
       {result?.error && <p role="alert"><QuotaNotice result={result} /></p>}

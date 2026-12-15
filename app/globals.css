@@ -173,7 +173,7 @@
   backdrop-filter: blur(16px);
   border-bottom: 1px solid #ffffff0f;
 }
-.site-header img { filter: grayscale(1) brightness(1.55); max-width: 27vw; }
+.site-header img { width: min(140px, 32vw); height: auto; }
 .site-header nav, .landing, .studio { padding-inline: var(--page-gutter); }
 .growth-menu { padding: 6px; min-width: 14rem; border-radius: 16px; }
 .growth-menu a { padding: 12px; border-radius: 10px; gap: 12px; cursor: pointer; }
@@ -365,7 +365,6 @@
 .home-faq [data-slot="accordion-content"] { color: #bdbdc3; line-height: 1.7; }
 body > footer { padding: 1.5rem 0; background: #08080a; border-top: 1px solid #ffffff14; }
 body > footer p { color: #a3a3aa; font-size: .8rem; }
-body > footer p:first-child { display: none; }
 
 :is(.landing,.studio) .surface-elevated::after {
   content: "";

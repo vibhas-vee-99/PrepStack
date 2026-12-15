@@ -5,7 +5,7 @@ import { Play } from "lucide-react";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 
-const trailer = "/sensai-tour.mp4";
+const trailer = "/nextrole-tour.mp4";
 
 export default function ProductTour({ interview = false }) {
   const [failed, setFailed] = useState(false);
@@ -30,7 +30,7 @@ export default function ProductTour({ interview = false }) {
         </Button>
       )}
       <DialogContent className="tour-player">
-        <DialogTitle>SENS-AI <span>Product tour</span></DialogTitle>
+        <DialogTitle>NextRole <span>Product tour</span></DialogTitle>
         <DialogDescription className="sr-only">
           One minute of animated examples, from tailoring a resume to answering interview questions.
           Instrumental music with no spoken dialogue.
@@ -41,12 +41,12 @@ export default function ProductTour({ interview = false }) {
           </p>
         ) : (
           <video
-            aria-label="SENS-AI product tour"
+            aria-label="NextRole product tour"
             src={interview ? trailer + "#t=35" : trailer}
             controls autoPlay playsInline
             onError={() => setFailed(true)}
           >
-            <track kind="captions" src="/sensai-tour.vtt" srcLang="en" label="English" />
+            <track kind="captions" src="/nextrole-tour.vtt" srcLang="en" label="English" />
           </video>
         )}
       </DialogContent>
