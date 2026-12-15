@@ -423,11 +423,25 @@ body > footer p:first-child { display: none; }
   .home-metrics div { justify-content: end; }
 }
 
-/* Slow, decorative workspace previews stay outside the reading column. */
+/* The scrim follows the copy as it scrolls past the fixed preview rows. */
 .hero-stage {
   position: relative;
   isolation: isolate;
   padding-top: clamp(7.5rem,10vw,10rem);
+}
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 4rem calc(-1 * var(--page-gutter)) -3rem;
+  max-width: 1200px;
+  margin-inline: auto;
+  background: var(--background);
+  opacity: .91;
+  mask-image: linear-gradient(90deg, transparent, black 16% 84%, transparent),
+    linear-gradient(transparent, black 4rem, black calc(100% - 3rem), transparent);
+  mask-composite: intersect;
 }
 .preview-motion {
   position: fixed;
@@ -436,30 +450,58 @@ body > footer p:first-child { display: none; }
   pointer-events: none;
   user-select: none;
   overflow: clip;
-  mask-image: linear-gradient(transparent, black 23%, black 75%, transparent);
 }
 .preview-stream {
-  position: absolute;
-  inset-block: 0;
-  width: clamp(212px, 19vw, 340px);
   overflow: clip;
   text-align: left;
   opacity: .28;
-  mask-image: linear-gradient(90deg, transparent, black 20%, black 82%, transparent);
 }
-.stream-left { left: 0; }
-.stream-right { right: 0; }
-/* Each repeated set covers at least one viewport, even in portrait mode. */
-.stream-set {
+
+/* Each half of a track fills at least one viewport along its travel axis. */
+.landing .preview-motion {
+  display: grid;
+  grid-template-rows: repeat(2, clamp(148px, 16vw, 232px));
+  align-content: start;
+  padding-top: clamp(12px, 2vw, 32px);
+  mask-image: linear-gradient(90deg, transparent, black 5% 95%, transparent);
+}
+.landing .preview-stream {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.landing .stream-track, .landing .stream-set {
+  display: flex;
+  flex: none;
+}
+.landing .stream-set {
+  min-width: 100vw;
+  justify-content: space-around;
+  gap: 24px;
+  padding-inline: 12px;
+}
+.landing .glimpse { width: clamp(206px, 21vw, 350px); }
+
+.workspace-shell .preview-stream {
+  position: absolute;
+  inset-block: 0;
+  width: clamp(212px, 19vw, 340px);
+  opacity: .17;
+}
+.workspace-shell .stream-left { left: min(0px, 19vw - 212px); }
+.workspace-shell .stream-right { right: min(0px, 19vw - 212px); }
+.workspace-shell .stream-set {
   display: grid;
   min-height: calc(100dvh - 64px);
   align-content: space-around;
   padding-inline: 24px;
 }
+.workspace-shell .glimpse { margin-bottom: 26px; }
+.workspace-shell .glimpse:nth-child(even) { transform: translateX(-10%); }
+.workspace-shell .stream-right .glimpse:nth-child(odd) { transform: translateX(9%); }
 .glimpse.surface-elevated {
   height: clamp(133px, 11vw, 158px);
   padding: clamp(14px, 1.35vw, 22px);
-  margin-bottom: 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -470,8 +512,6 @@ body > footer p:first-child { display: none; }
   background: linear-gradient(145deg, #343837, #171719 84%);
   border-top-color: #ffffff54;
 }
-.glimpse:nth-child(even) { transform: translateX(-10%); }
-.stream-right .glimpse:nth-child(odd) { transform: translateX(9%); }
 .glimpse strong { display: flex; gap: .65em; align-items: center; font-weight: 550; }
 .glimpse strong svg { width: 1.16em; height: 1.16em; }
 .glimpse b { font-weight: 550; color: var(--foreground); }
@@ -510,11 +550,14 @@ body > footer p:first-child { display: none; }
   cursor: pointer;
 }
 .motion-toggle:hover, .motion-toggle:focus-visible { color: white; border-color: #ffffff4d; }
-@keyframes drift-up { to { transform: translateY(-50%); } }
+@keyframes preview-horizontal { to { transform: translateX(-50%); } }
+@keyframes preview-down { from { transform: translateY(-50%); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .stream-track { animation: drift-up 68s linear -3s infinite; }
-  .stream-right .stream-track { animation-duration: 77s; animation-delay: -23s; animation-direction: reverse; }
+  .landing .stream-track { animation: preview-horizontal 58s linear -14s infinite; }
+  .landing .stream-left .stream-track { animation-direction: reverse; animation-delay: -3s; }
+  .workspace-shell .stream-track { animation: preview-down 68s linear -3s infinite; }
+  .workspace-shell .stream-right .stream-track { animation-duration: 77s; animation-delay: -23s; }
   .preview-motion[data-paused="true"] .stream-track { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -528,13 +571,10 @@ body > footer p:first-child { display: none; }
 @media (min-width: 1200px) {
   .motion-toggle { position: fixed; right: calc((var(--page-gutter) - 32px) / 2); }
 }
-@media (max-width: 1100px) {
-  .stream-left { left: calc(19vw - 212px); }
-  .stream-right { right: calc(19vw - 212px); }
-}
 @media (max-width: 700px) {
   .career-hero p { max-width: 100%; }
-  .preview-stream { opacity: .12; }
+  .preview-stream { opacity: .18; }
+  .hero-stage::before { opacity: .84; }
   .glimpse.surface-elevated { height: 106px; padding: 10px; gap: 6px; }
 }
 
@@ -546,11 +586,10 @@ body > footer p:first-child { display: none; }
   padding: 116px 0 5rem;
   background: radial-gradient(ellipse 52% 300px at 50% 65px, var(--route-ambient-a), var(--route-ambient-b));
 }
-.workspace-shell .preview-stream { opacity: .16; }
 /* Keep the real scores and form labels clear of the illustrative data. */
 .workspace-shell .preview-motion {
   mask-image: linear-gradient(transparent, black 23%, black 75%, transparent),
-    linear-gradient(90deg, black, transparent 12%, transparent 88%, black);
+    linear-gradient(90deg, black 3%, transparent 18% 82%, black 97%);
   mask-composite: intersect;
 }
 .workspace-shell:has(.active-quiz, .voice-room) :is(.preview-motion, .motion-toggle) { display: none; }
