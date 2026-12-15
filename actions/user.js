@@ -27,6 +27,7 @@ export async function updateUser(data) {
     let insights = null;
     if (!industryInsight) {
       insights = await generateAIInsights(data.industry);
+      if (insights.rateLimited) return insights;
     }
 
     // Now do the fast database operations in transaction

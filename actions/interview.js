@@ -2,9 +2,10 @@
 
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { reserveAI } from "@/lib/rate-limit.mjs";
 import Groq from "groq-sdk";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
 
 export async function generateQuiz(questionCount = 20, settings = {}) {
   questionCount = Number(questionCount);
@@ -34,6 +35,8 @@ export async function generateQuiz(questionCount = 20, settings = {}) {
   const batchSize = 10;
   const numBatches = Math.ceil(questionCount / batchSize);
 
+  const blocked = await reserveAI(userId, "quiz", numBatches);
+  if (blocked) return blocked;
   const prompt = (count) => `
     Generate ${count} MCQs for a ${user.industry} professional. ${skillsText}
     Difficulty: ${difficulty}.
@@ -91,7 +94,7 @@ export async function saveQuizResult(questions, answers, score) {
   const wrongAnswers = questionResults.filter((q) => !q.isCorrect);
 
   let improvementTip = null;
-  if (wrongAnswers.length > 0) {
+  if (wrongAnswers.length > 0 && !(await reserveAI(userId, "tip"))) {
     const wrongQuestionsText = wrongAnswers
       .map(
         (q) =>

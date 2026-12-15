@@ -1,5 +1,7 @@
 "use server";
 
+import { reserveAI } from "@/lib/rate-limit.mjs";
+import { auth } from "@clerk/nextjs/server";
 import Groq from "groq-sdk";
 import { z } from "zod";
 import { getResume } from "@/actions/resume";
@@ -20,7 +22,10 @@ export async function compareJobPosting(posting, version) {
   const resume = await getResume(version || undefined);
   if (!resume?.content?.trim()) return { error: "Save the selected résumé in Resume Builder first." };
 
-  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+  const { userId } = await auth();
+  const blocked = await reserveAI(userId, "job");
+  if (blocked) return blocked;
+  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
   const response = await groq.chat.completions.create({
     model: "openai/gpt-oss-120b",
     response_format: { type: "json_object" },

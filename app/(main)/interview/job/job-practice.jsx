@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import QuotaNotice from "@/components/quota-notice";
 import Link from "next/link";
 import { compareJobPosting } from "@/actions/job-practice";
 import { Button } from "@/components/ui/button";
@@ -41,7 +42,7 @@ export default function JobPractice({ versions }) {
         <p className="text-sm text-muted-foreground">Groq extracts skills from the posting. SensAI checks your saved résumé for mentions of each skill.</p>
         <Button disabled={loading || posting.trim().length < 30}>{loading ? "Comparing…" : "Compare with résumé"}</Button>
       </form>
-      {result?.error && <p role="alert">{result.error}</p>}
+      {result?.error && <p role="alert"><QuotaNotice result={result} /></p>}
       {result?.skills && (
         <section className="space-y-3" aria-label="Job requirements">
           <h2 className="text-xl font-semibold">Skills in this posting</h2>

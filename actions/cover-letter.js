@@ -1,9 +1,10 @@
 "use server";
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { reserveAI } from "@/lib/rate-limit.mjs";
 import Groq from "groq-sdk";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
 
 export async function generateCoverLetter(data) {
   const { userId } = await auth();
@@ -11,6 +12,8 @@ export async function generateCoverLetter(data) {
   const user = await db.user.findUnique({ where: { clerkUserId: userId } });
   if (!user) throw new Error("User not found");
 
+  const blocked = await reserveAI(userId, "cover");
+  if (blocked) return blocked;
   const prompt = `
     Write a professional cover letter for a ${data.jobTitle} position at ${data.companyName}.
     About the candidate:

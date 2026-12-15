@@ -1,4 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
+import { reserveAI } from "@/lib/rate-limit.mjs";
 import Groq from "groq-sdk";
 
 export async function POST(request) {
@@ -8,6 +9,12 @@ export async function POST(request) {
     const file = (await request.formData()).get("audio");
     if (!(file instanceof File) || !file.type.startsWith("audio/") || !file.size || file.size > 4000000) {
       return Response.json({ error: "Record a shorter answer and try again." }, { status: 400 });
+    }
+    const blocked = await reserveAI(userId, "audio");
+    if (blocked) {
+      return Response.json(blocked, {
+        status: blocked.status, headers: { "Retry-After": String(blocked.retryAfter) },
+      });
     }
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, timeout: 30000, maxRetries: 0 });
     const result = await groq.audio.transcriptions.create({

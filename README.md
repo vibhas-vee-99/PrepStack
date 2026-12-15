@@ -41,6 +41,24 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). For a production build, run `npm run build`. Run `npm run lint` to check the source with ESLint.
 
+## AI request limits
+
+Before deploying, set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` as server-only environment variables from the same Upstash Redis database. All deployments using a shared Groq quota should use the same rate-limit store. Missing credentials or a Redis failure block new AI calls. Previously saved work remains accessible. No Prisma migration is needed for the limiter.
+
+With both credentials absent, `npm run dev` uses temporary counters in each local process. For a local production preview only, set `SENSAI_LOCAL_LIMITS=1` before running `npm start`. This option is ignored on Vercel. Restarting the local process clears memory counters.
+
+Each user has rolling one-minute and 24-hour allowances in `lib/rate-limit.mjs`. A quiz consumes one user slot and reserves one model request per batch upfront. Failed generations still count. Follow-up questions and feedback can use the last GPT request per minute and the last five per day. A busy dashboard serves cached insights when available. Quiz results save even if the optional tip is skipped.
+
+Match the following request budgets to your Groq account before deploying. These defaults are application settings. Groq can independently enforce token and audio duration limits.
+
+| Model | Requests per minute | Requests per 24 hours |
+| --- | --- | --- |
+| GPT-OSS | `GROQ_GPT_RPM=10` | `GROQ_GPT_RPD=100` |
+| Llama | `GROQ_LLAMA_RPM=15` | `GROQ_LLAMA_RPD=100` |
+| Whisper | `GROQ_WHISPER_RPM=10` | `GROQ_WHISPER_RPD=100` |
+
+Run `node --test tests/rate-limit.test.mjs` to check rolling limits and concurrent reservations without calling Groq.
+
 ## How the app is built
 
 - **Next.js App Router and React** handle the UI and server actions. **Clerk** handles sign-in, and **Prisma with PostgreSQL** stores profiles, assessments, résumés, cover letters, and industry insights.

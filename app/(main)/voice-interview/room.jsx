@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import QuotaNotice from "@/components/quota-notice";
 import Waveform from "./waveform";
 import { Clock3, Mic, PhoneOff, RotateCcw, Square, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -80,6 +81,7 @@ export default function Room({ settings, onComplete }) {
       const result = await response.json().catch(() => ({}));
       if (signal.aborted) return;
       if (response.status === 400) setRetryAudio(null);
+      if (result?.rateLimited) return pause(<QuotaNotice result={result} />);
       if (!response.ok) return pause(result?.error || "Transcription unavailable. Record again or type your answer.");
       setRetryAudio(null);
       if (typeof result?.text !== "string" || !result.text.trim()) {
@@ -121,6 +123,11 @@ export default function Room({ settings, onComplete }) {
         : history.slice(-10);
       const result = await interviewTurn({ ...settings, turns: context, finish });
       if (signal.aborted) return;
+      if (result.rateLimited) {
+        setError(<QuotaNotice result={result} />);
+        setStatus(finish ? "Feedback unavailable" : "Question unavailable");
+        return;
+      }
       if (result.error) throw new Error(result.error);
       if (finish) return onComplete(result);
       if (Date.now() >= deadline.current) return;

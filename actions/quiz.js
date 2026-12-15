@@ -2,9 +2,10 @@
 
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { reserveAI } from "@/lib/rate-limit.mjs";
 import Groq from "groq-sdk";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
 
 export async function generateCustomQuiz({ language, topic, difficulty, numQuestions }) {
   const { userId } = await auth();
@@ -13,9 +14,20 @@ export async function generateCustomQuiz({ language, topic, difficulty, numQuest
   const user = await db.user.findUnique({ where: { clerkUserId: userId } });
   if (!user) throw new Error("User not found");
 
+  numQuestions = Number(numQuestions);
+  if (!Number.isInteger(numQuestions) || numQuestions < 1 || numQuestions > 75) {
+    throw new Error("Choose between 1 and 75 questions.");
+  }
+  if (typeof topic !== "string" || !topic.trim() || topic.length > 200 ||
+      typeof language !== "string" || !language.trim() || language.length > 50 ||
+      !["Easy", "Medium", "Hard"].includes(difficulty)) {
+    throw new Error("Invalid quiz settings.");
+  }
   const batchSize = 5;
   const numBatches = Math.ceil(numQuestions / batchSize);
 
+  const blocked = await reserveAI(userId, "custom", numBatches);
+  if (blocked) return blocked;
   const prompt = (count) => `
     Generate exactly ${count} technical multiple choice questions about ${topic} in ${language} 
     at ${difficulty} difficulty level.
@@ -68,7 +80,7 @@ export async function saveCustomQuizResult(questions, answers, score, meta) {
   const wrongAnswers = questionResults.filter((q) => !q.isCorrect);
   let improvementTip = null;
 
-  if (wrongAnswers.length > 0) {
+  if (wrongAnswers.length > 0 && !(await reserveAI(userId, "tip"))) {
     const wrongQuestionsText = wrongAnswers
       .map((q) => `Question: "${q.question}"\nCorrect Answer: "${q.answer}"\nUser Answer: "${q.userAnswer}"`)
       .join("\n\n");

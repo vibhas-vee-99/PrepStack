@@ -1,3 +1,4 @@
+import QuotaNotice from "@/components/quota-notice";
 import { getIndustryInsights } from "@/actions/dashboard";
 import DashboardView from "./_components/dashboard-view";
 import { getUserOnboardingStatus } from "@/actions/user";
@@ -19,5 +20,6 @@ export default async function DashboardPage() {
 
   const insights = await getIndustryInsights();
 
+  if (insights.rateLimited) return <p role="alert"><QuotaNotice result={insights} /></p>;
   return <DashboardView insights={insights} />;
 }

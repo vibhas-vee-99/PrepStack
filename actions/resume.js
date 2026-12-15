@@ -3,9 +3,10 @@
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
+import { reserveAI } from "@/lib/rate-limit.mjs";
 import Groq from "groq-sdk";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
 
 async function currentResumeUser() {
   const { userId } = await auth();
@@ -63,6 +64,8 @@ export async function improveWithAI({ current, type }) {
   });
   if (!user) throw new Error("User not found");
 
+  const blocked = await reserveAI(userId, "resume");
+  if (blocked) return blocked;
   const prompt = `
     As an expert resume writer, improve the following ${type} description for a ${user.industry} professional.
     Make it more impactful, quantifiable, and aligned with industry standards.

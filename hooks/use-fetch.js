@@ -1,4 +1,5 @@
-import { useState } from "react";
+import QuotaNotice from "@/components/quota-notice";
+import { createElement, useState } from "react";
 import { toast } from "sonner";
 
 const useFetch = (cb) => {
@@ -12,6 +13,11 @@ const useFetch = (cb) => {
 
     try {
       const response = await cb(...args);
+      if (response?.rateLimited) {
+        setError(new Error(response.error));
+        toast.error(createElement(QuotaNotice, { result: response }), { duration: 8000 });
+        return;
+      }
       setData(response);
       setError(null);
     } catch (error) {

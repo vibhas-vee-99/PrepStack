@@ -1,6 +1,7 @@
 "use server";
 
 import { auth } from "@clerk/nextjs/server";
+import { reserveAI } from "@/lib/rate-limit.mjs";
 import Groq from "groq-sdk";
 import { z } from "zod";
 
@@ -32,6 +33,8 @@ export async function interviewTurn(input) {
   const { resume, turns, finish, ...settings } = parsed.data;
   if (finish && !turns.length) return { error: "Answer a question before requesting feedback." };
 
+  const blocked = await reserveAI(userId, finish ? "feedback" : turns.length ? "question" : "start");
+  if (blocked) return blocked;
   const task = finish
     ? 'Give concise, constructive feedback on the actual answers. Cite a specific example, identify a gap and suggest a better answer structure without inventing facts. Return JSON {"strength":"...","improvement":"...","practice":"..."}.'
     : 'Ask one short spoken interview question. Start with a specific project, skill or claim in the résumé. On later turns, use the last question and answer to decide what to ask next. Probe a specific missing detail, tradeoff or piece of evidence when useful. Move to another relevant topic when the answer is thorough or the candidate cannot elaborate. Never repeat a previous question. Adapt to the role, focus, level and difficulty. Return JSON {"question":"...?"}.';

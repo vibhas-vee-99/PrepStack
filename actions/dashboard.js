@@ -2,9 +2,10 @@
 
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { reserveAI } from "@/lib/rate-limit.mjs";
 import Groq from "groq-sdk";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
 
 export const generateAIInsights = async (industry) => {
   const { userId } = await auth();
@@ -12,6 +13,8 @@ export const generateAIInsights = async (industry) => {
   if (typeof industry !== "string" || !industry.trim() || industry.length > 200) {
     throw new Error("Choose a valid industry.");
   }
+  const blocked = await reserveAI(userId, "insights");
+  if (blocked) return blocked;
   const prompt = `
     Analyze the current state of the ${industry} industry and provide insights in ONLY the following JSON format without any additional notes or explanations:
     {
@@ -62,6 +65,7 @@ export async function getIndustryInsights() {
   if (!cached || new Date(cached.nextUpdate).getTime() <= Date.now()) {
     try {
       const insights = await generateAIInsights(user.industry);
+      if (insights.rateLimited) return cached ?? insights;
       const data = {
         ...insights,
         lastUpdated: new Date(),
