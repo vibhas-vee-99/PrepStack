@@ -1,5 +1,7 @@
 # NextRole
 
+[Open NextRole](https://nextrole-coach.vercel.app)
+
 NextRole is a career prep app for building résumés, practicing interviews, and preparing for specific job postings. Sign in and complete onboarding to set your industry and skills.
 
 ## What you can do

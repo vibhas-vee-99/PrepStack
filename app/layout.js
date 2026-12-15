@@ -8,7 +8,9 @@ import { dark } from "@clerk/themes";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const deploymentHost = process.env.VERCEL_ENV === "production"
+  ? "nextrole-coach.vercel.app"
+  : process.env.VERCEL_URL;
 
 export const metadata = {
   metadataBase: new URL(deploymentHost ? `https://${deploymentHost}` : `http://localhost:${process.env.PORT || 3100}`),
