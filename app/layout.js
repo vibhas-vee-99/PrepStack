@@ -9,15 +9,15 @@ import { dark } from "@clerk/themes";
 const inter = Inter({ subsets: ["latin"] });
 
 const deploymentHost = process.env.VERCEL_ENV === "production"
-  ? "nextrole-coach.vercel.app"
+  ? "getprepstack.vercel.app"
   : process.env.VERCEL_URL;
 
 export const metadata = {
   metadataBase: new URL(deploymentHost ? `https://${deploymentHost}` : `http://localhost:${process.env.PORT || 3100}`),
-  title: "NextRole | AI Career Coach",
-  description: "Build your resume, tailor a cover letter and practice interviews with NextRole, your AI career coach.",
-  applicationName: "NextRole",
-  openGraph: { siteName: "NextRole", type: "website" },
+  title: "PrepStack | AI Career Coach",
+  description: "Build your resume, tailor a cover letter and practice interviews with PrepStack, your AI career coach.",
+  applicationName: "PrepStack",
+  openGraph: { siteName: "PrepStack", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
 
             <footer className="bg-muted/50 py-12">
               <div className="container mx-auto px-4 text-center text-gray-200">
-                <p>© 2026 NextRole by VK. All rights reserved.</p>
+                <p>© 2026 PrepStack by VK. All rights reserved.</p>
               </div>
             </footer>
           </ThemeProvider>

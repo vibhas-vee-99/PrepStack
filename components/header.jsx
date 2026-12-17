@@ -15,7 +15,7 @@ const Header = async () => {
     <header className="site-header fixed top-0 w-full z-50">
       <nav className="flex items-center justify-between h-16">
         <Link href='/'>
-          <Image src="/logo.png" alt="NextRole home" width={140} height={42} />
+          <Image src="/logo.png" alt="PrepStack home" width={140} height={42} />
         </Link>
 
         <div className="flex items-center space-x-2 md:space-x-4">
