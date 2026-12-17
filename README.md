@@ -20,7 +20,7 @@ PrepStack is a career prep app for building résumés, practicing interviews, an
 You'll need Node.js 20.9 or later, npm, a PostgreSQL database, and Clerk and Groq accounts.
 
 ```bash
-git clone https://github.com/vibhas-vee-99/Sens-AI.git prepstack
+git clone https://github.com/vibhas-vee-99/PrepStack.git prepstack
 cd prepstack
 ```
 
