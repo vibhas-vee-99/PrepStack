@@ -173,7 +173,21 @@
   backdrop-filter: blur(16px);
   border-bottom: 1px solid #ffffff0f;
 }
-.site-header img { width: min(140px, 32vw); height: auto; }
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  color: #f5f5f7;
+  font-size: clamp(1.05rem, 4.9vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.brand-link img {
+  width: 1.42em;
+  height: 1.42em;
+  filter: drop-shadow(0 3px 5px rgb(12 198 194 / 16%));
+}
 .site-header nav, .landing, .studio { padding-inline: var(--page-gutter); }
 .growth-menu { padding: 6px; min-width: 14rem; border-radius: 16px; }
 .growth-menu a { padding: 12px; border-radius: 10px; gap: 12px; cursor: pointer; }
@@ -696,6 +710,12 @@ body:has([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"]) .stre
   --color-canvas-default: #09090c;
 }
 .studio .w-md-editor-toolbar li > button.active { color: var(--route-accent); }
+.auth-panel .cl-headerTitle {
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
 .auth-panel :is(.cl-card, .cl-footer) { background: transparent; }
 .auth-panel .cl-formButtonPrimary { background: #ededee; color: #101012; }
 

@@ -24,8 +24,23 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <ClerkProvider
+      localization={{
+        signIn: {
+          start: {
+            title: "Sign in to PrepStack",
+            titleCombined: "Sign in to PrepStack",
+          },
+        },
+        signUp: {
+          start: {
+            title: "Join PrepStack",
+            titleCombined: "Join PrepStack",
+          },
+        },
+      }}
       appearance={{
         baseTheme: dark,
+        variables: { fontFamily: inter.style.fontFamily },
       }}
     >
       <html lang="en" suppressHydrationWarning>
